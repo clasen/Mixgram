@@ -1,6 +1,6 @@
 {
   "name": "mixgram",
-  "version": "2.0.12",
+  "version": "2.0.13",
   "description": "General-purpose Markdown memory with collections, tags, text and semantic search over MCP and CLI.",
   "keywords": [
     "mcp",
@@ -49,7 +49,7 @@
     "@modelcontextprotocol/sdk": "^1.32.1",
     "better-sqlite3": "^12.6.2",
     "chokidar": "^4.0.3",
-    "glob": "^13.0.6",
+    "glob": "^13.0.7",
     "gray-matter": "^4.0.3",
     "remark-parse": "^11.0.0",
     "sqlite-vec": "^0.1.6",
