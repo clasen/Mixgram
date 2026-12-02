@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { globSync } from 'glob';
 import { getDb } from '../../db/sqlite.js';
 import { enqueueDocuments } from '../embeddings/queue.js';
 import { contentHash } from '../../utils/hash.js';
@@ -8,7 +7,9 @@ import { indexDocument, removeDocumentFromIndex } from './indexer.js';
 
 function listMarkdownPaths(config) {
   return Object.values(config.collections).flatMap(root => fs.existsSync(root)
-    ? globSync('**/*.md', { cwd: root, nodir: true, follow: false }).map(p => path.resolve(root, p)) : []);
+    ? fs.globSync('**/*.md', { cwd: root, withFileTypes: true })
+      .filter(entry => !entry.isDirectory())
+      .map(entry => path.join(entry.parentPath, entry.name)) : []);
 }
 
 export function reindex(config, { full = false } = {}) {
