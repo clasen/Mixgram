@@ -5,7 +5,7 @@ allowBuilds:
   sharp: true
 overrides:
   smol-toml@<1.9.0: 1.9.1
-  hono@>=4.12.4 <4.13.18: 4.13.18
+  hono@>=4.12.4 <4.13.28: 4.13.28
   brace-expansion@>=4.0.0 <5.0.12: '5.0.12'
   fast-uri@>=3.0.0 <3.1.9: '3.1.9'
   ip-address@>=10.0.0 <10.7.4: '10.7.4'
